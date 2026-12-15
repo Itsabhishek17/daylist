@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeaf7">
+  <meta name="description" content="Daylist is a simple, local-first task planner.">
+  <title>Daylist — Task planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="tasks.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✓</span> Daylist</div>
+      <nav aria-label="Task views">
+        <button type="button" data-view="all" aria-current="page">All tasks <span data-count="all">0</span></button>
+        <button type="button" data-view="today">Today <span data-count="today">0</span></button>
+        <button type="button" data-view="upcoming">Upcoming <span data-count="upcoming">0</span></button>
+        <button type="button" data-view="completed">Completed <span data-count="completed">0</span></button>
+      </nav>
+      <div class="progress-panel">
+        <label for="progress">Overall progress</label>
+        <progress id="progress" value="0" max="1"></progress>
+        <p id="progress-text">0 of 0 tasks complete</p>
+      </div>
+    </aside>
+    <main>
+      <header class="page-header">
+        <div>
+          <p id="current-date" class="date"></p>
+          <h1 id="view-title">All tasks</h1>
+        </div>
+        <button type="button" id="new-task" class="primary">+ New task</button>
+      </header>
+      <section class="task-board" aria-label="Task list">
+        <div class="toolbar">
+          <label class="search">
+            <span class="sr-only">Search tasks</span>
+            <input id="search" type="search" placeholder="Search tasks">
+          </label>
+          <label>
+            <span class="sr-only">Sort tasks</span>
+            <select id="sort">
+              <option value="due">Due date</option>
+              <option value="priority">Priority</option>
+              <option value="newest">Newest first</option>
+            </select>
+          </label>
+        </div>
+        <p id="result-count" class="sr-only" role="status"></p>
+        <ul id="tasks" class="tasks"></ul>
+        <div id="empty" class="empty">
+          <span class="empty-mark" aria-hidden="true">✓</span>
+          <h2 id="empty-title">No tasks yet</h2>
+          <p id="empty-message">Add your first task to get started.</p>
+        </div>
+      </section>
+      <p id="storage-message" class="storage-message" role="status" hidden></p>
+    </main>
+  </div>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="task-form">
+      <h2 id="editor-title">New task</h2>
+      <label>Task name <input name="title" required maxlength="100" autofocus></label>
+      <div class="form-grid">
+        <label>Due date <input name="dueDate" type="date"></label>
+        <label>Priority
+          <select name="priority">
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-edit" class="secondary">Cancel</button>
+        <button type="submit" class="primary">Save task</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <form method="dialog">
+      <h2 id="delete-title">Delete task?</h2>
+      <p id="delete-description"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary" autofocus>Cancel</button>
+        <button value="delete" class="danger">Delete task</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
